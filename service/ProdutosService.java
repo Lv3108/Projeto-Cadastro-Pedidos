@@ -1,6 +1,8 @@
 package exercicio.pedidos.service;
 
 
+import exercicio.pedidos.HandlersExceptions.ConflictException;
+import exercicio.pedidos.HandlersExceptions.ResourceNotFoundException;
 import exercicio.pedidos.dto.ProdutosRequest;
 import exercicio.pedidos.dto.ProdutosResponse;
 import exercicio.pedidos.model.Produtos;
@@ -18,6 +20,9 @@ public class ProdutosService {
     private ProdutosRepository repository;
 
     public Produtos save(ProdutosRequest dto) {
+        if(repository.existsByName(dto.getName())) {
+            throw new ConflictException("Produto já cadastrado!");
+        }
 
         Produtos produtos = new Produtos();
         produtos.setName(dto.getName());
@@ -28,21 +33,24 @@ public class ProdutosService {
         return repository.save(produtos);
     }
     public void deleteById(Long id) {
+        if(repository.findById(id) == null) {
+            throw new ResourceNotFoundException("Produto não encontrado!");
+        }
         repository.deleteById(id);
     }
-    public Optional<ProdutosResponse> findById(Long id) {
-        return repository.findById(id)
-                .map(produtos -> {
-                    ProdutosResponse dto = new ProdutosResponse();
+    public ProdutosResponse findById(Long id) {
+        Produtos produtos = repository.findById(id).orElseThrow(() -> {
+            throw new ResourceNotFoundException("Produto não encontrado!");
+        });
+        ProdutosResponse dto = new ProdutosResponse();
 
-                    dto.setId(produtos.getId());
-                    dto.setName(produtos.getName());
-                    dto.setDescricao(produtos.getDescricao());
-                    dto.setPreco(produtos.getPreco());
-                    dto.setEstoque(produtos.getEstoque());
+        dto.setId(produtos.getId());
+        dto.setName(produtos.getName());
+        dto.setDescricao(produtos.getDescricao());
+        dto.setPreco(produtos.getPreco());
+        dto.setEstoque(produtos.getEstoque());
 
-                    return dto;
-                });
+        return dto;
     }
     public List<ProdutosResponse> findAll() {
         return repository.findAll().stream()

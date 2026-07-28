@@ -43,18 +43,18 @@ public class UserService {
     public void deleteById(long id) {
         userRepository.deleteById(id);
     }
-    public Optional<UserResponse> findById(long id) {
-        return userRepository.findById(id)
-                .map(user -> {
-                    UserResponse dto = new UserResponse();
+    public UserResponse findById(long id) {
+        User user = userRepository.findById(id).orElseThrow(() -> {
+            throw new ResourceNotFoundException("Usuário não encontrado!");
+        });
+        UserResponse dto = new UserResponse();
 
-                    dto.setId(user.getId());
-                    dto.setUsername(user.getUsername());
-                    dto.setPassword(user.getPassword());
-                    dto.setRoles(user.getRoles());
+        dto.setId(user.getId());
+        dto.setUsername(user.getUsername());
+        dto.setPassword(user.getPassword());
+        dto.setRoles(user.getRoles());
 
-                    return dto;
-                });
+        return dto;
     }
     public List<UserResponse> findAll() {
         return userRepository.findAll()

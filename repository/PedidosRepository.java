@@ -11,4 +11,5 @@ public interface PedidosRepository extends JpaRepository<Pedidos, Long> {
     public Pedidos save(Pedidos pedidos);
 
     public double save(double total);
+
 }

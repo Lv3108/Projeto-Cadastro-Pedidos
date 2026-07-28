@@ -2,6 +2,7 @@ package exercicio.pedidos.service;
 
 
 import exercicio.pedidos.HandlersExceptions.ConflictException;
+import exercicio.pedidos.HandlersExceptions.ErrorResponse;
 import exercicio.pedidos.HandlersExceptions.ResourceNotFoundException;
 import exercicio.pedidos.dto.RolesRequest;
 import exercicio.pedidos.dto.RolesResponse;
@@ -31,20 +32,19 @@ public class RolesService {
     }
     public void deleteByRoles(String roles) {
         if(!repository.existsByRoles(roles)) {
-            throw new ResourceNotFoundException("Roles para usuário não encontrada!");
+            throw new ResourceNotFoundException("Roles não encontrada!");
         }
         repository.deleteByRoles(roles);
     }
-    public Optional<RolesResponse> findById(long id) {
-        return repository.findById(id)
-                .map(roles -> {
-                    RolesResponse dto = new RolesResponse();
+    public RolesResponse findById(long id) {
+            Roles roles = repository.findById(id).orElseThrow(() -> {
+                throw new ResourceNotFoundException("Role não encontrada!");
+            });
+            RolesResponse dto = new RolesResponse();
 
-                    dto.setId(roles.getId());
-                    dto.setRoles(roles.getRole());
-
-                    return dto;
-                });
+            dto.setId(roles.getId());
+            dto.setRoles(roles.getRole());
+            return dto;
     }
 
     public List<RolesResponse> findAll() {

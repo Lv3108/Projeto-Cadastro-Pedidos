@@ -24,18 +24,19 @@ public class PedidosService {
     private ClientesRepository clientesRepository;
 
 
-    public Pedidos save(PedidosResquest pedidos, long id_client) {
-
+    public Pedidos save(PedidosResquest dto, long id_client) {
         Pedidos pedidos1 = new Pedidos();
 
-        pedidos1.setStatus(pedidos.isStatus());
-        pedidos1.setData(pedidos.getData());
-
+        pedidos1.setStatus(dto.isStatus());
+        pedidos1.setData(dto.getData());
 
         return pedidosRepository.save(pedidos1);
 
     }
     public void deleteById(Long id) {
+        if(pedidosRepository.findById(id) == null) {
+            throw new ResourceNotFoundException("Pedido não encontrado!");
+        }
         pedidosRepository.deleteById(id);
     }
     public List<PedidosResponse> findAll() {
@@ -52,19 +53,20 @@ public class PedidosService {
                 })
                 .toList();
     }
-    public Optional<PedidosResponse> findById(Long id) {
-        return pedidosRepository.findById(id)
-                .map(pedidos -> {
-                    PedidosResponse dto = new PedidosResponse();
+    public PedidosResponse findById(Long id) {
+        Pedidos pedidos = pedidosRepository.findById(id).orElseThrow(() -> {
+            throw new ResourceNotFoundException("Pedido não encontrado!");
+        });
+        PedidosResponse dto = new PedidosResponse();
 
-                   dto.setId(pedidos.getId());
-                   dto.setData(pedidos.getData());
-                   dto.setStatus(pedidos.isStatus());
-                   dto.setValorTotal(pedidos.getValorTotal());
+        dto.setId(pedidos.getId());
+        dto.setData(pedidos.getData());
+        dto.setStatus(pedidos.isStatus());
+        dto.setValorTotal(pedidos.getValorTotal());
 
-                    return dto;
-                });
+        return dto;
     }
+
     public Pedidos statusPronto(Long id) {
         Pedidos pedidos = pedidosRepository.findById(id).orElseThrow(() ->
                 new ResourceNotFoundException("Pedido não encontrado!"));

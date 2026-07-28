@@ -31,7 +31,7 @@ public class ProdutosController {
         service.deleteById(id);
     }
     @GetMapping("/{id}")
-    public Optional<ProdutosResponse> findById(Long id) {
+    public ProdutosResponse findById(Long id) {
         return service.findById(id);
     }
     @GetMapping

@@ -8,5 +8,4 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ItemPedidosRepository extends JpaRepository<ItemPedidos, Long> {
-
 }

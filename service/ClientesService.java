@@ -65,16 +65,17 @@ public class ClientesService {
                         })
                 .toList();
     }
-    public Optional<ClientesResponse> findById(Long id) {
-        return repository.findById(id)
-                .map(clientes -> {
-                    ClientesResponse dto = new ClientesResponse();
-                    dto.setName(clientes.getName());
-                    dto.setEmail(clientes.getEmail());
-                    dto.setTelefone(clientes.getTelefone());
-                    dto.setDataCadastrado(clientes.getDataCadastrado());
+    public ClientesResponse findById(Long id) {
+        Clientes clientes = repository.findById(id).orElseThrow(() -> {
+            throw new ResourceNotFoundException("Cliente não encontrado!");
+        });
+        ClientesResponse dto = new ClientesResponse();
 
-                    return dto;
-                });
+        dto.setName(clientes.getName());
+        dto.setEmail(clientes.getEmail());
+        dto.setTelefone(clientes.getTelefone());
+        dto.setDataCadastrado(clientes.getDataCadastrado());
+
+        return dto;
     }
 }

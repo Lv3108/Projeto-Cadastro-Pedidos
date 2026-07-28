@@ -30,7 +30,7 @@ public class PedidosController {
         service.deleteById(id);
     }
     @GetMapping("/{id}")
-    public Optional<PedidosResponse> findById(Long id) {
+    public PedidosResponse findById(Long id) {
         return service.findById(id);
     }
     @GetMapping

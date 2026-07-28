@@ -29,7 +29,7 @@ public class ItemPedidosService {
     private PedidosRepository pedidosRepository;
 
     public ItemPedidos addItemPedidos(ItemPedidosRequest dto) {
-        Produtos produto =  produtosRepository.findById(dto.getProdutos_id()).orElseThrow(() -> {
+        Produtos produto = produtosRepository.findById(dto.getProdutos_id()).orElseThrow(() -> {
             throw new ResourceNotFoundException("Produto não encontrado!");
         });
         if(produto.getEstoque() >= dto.getQuantidade()) {
@@ -42,7 +42,8 @@ public class ItemPedidosService {
 
             double totalCompra = (preco * quantidade);
             alterandoValorTotal(dto.getPedidos_id(), totalCompra);
-
+        } else {
+            throw new RuntimeException("Quantidade do pedido maior que a quantidade no estoque!");
         }
 
         Pedidos pedidos = pedidosRepository.findById(dto.getPedidos_id()).orElseThrow(() -> {
@@ -62,21 +63,21 @@ public class ItemPedidosService {
         return itemPedidosRepository.save(itemPedidos1);
     }
     public Pedidos alterandoValorTotal(long id, double totalPedidos) {
-        Pedidos pedido = pedidosRepository.findById(id).orElseThrow(() -> {
+        Pedidos pedidos = pedidosRepository.findById(id).orElseThrow(() -> {
             throw new ResourceNotFoundException("Pedido não encontrado!");
         });
 
-        pedido.setValorTotal(totalPedidos);
+        pedidos.setValorTotal(totalPedidos);
 
-        return pedidosRepository.save(pedido);
+        return pedidosRepository.save(pedidos);
     }
 
-    public Produtos alterarEstoque(long id, long estoque) {
-        Produtos produto = produtosRepository.findById(id).orElseThrow(() -> {
+    public Produtos alterarEstoque(long id_produto, long estoque) {
+        Produtos produtos = produtosRepository.findById(id_produto).orElseThrow(() -> {
             throw new ResourceNotFoundException("Produto não encontrado!");
         });
 
-        produto.setEstoque(estoque);
-        return produtosRepository.save(produto);
+        produtos.setEstoque(estoque);
+        return produtosRepository.save(produtos);
     }
 }

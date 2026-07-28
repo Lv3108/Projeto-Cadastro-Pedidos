@@ -29,7 +29,7 @@ public class RolesController {
         service.deleteByRoles(roles);
     }
     @GetMapping("/{id}")
-    public Optional<RolesResponse> findById(@PathVariable long id) {
+    public RolesResponse findById(@PathVariable long id) {
         return service.findById(id);
     }
     @GetMapping

@@ -37,7 +37,7 @@ public class ClientesController {
         return service.findAll();
     }
     @GetMapping("/{id}")
-    public Optional<ClientesResponse> findById(@PathVariable Long id) {
+    public ClientesResponse findById(@PathVariable Long id) {
         return service.findById(id);
     }
 }

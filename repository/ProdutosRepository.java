@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ProdutosRepository extends JpaRepository<Produtos, Long> {
     public Produtos findByName(String name);
+
+    public boolean existsByName(String name);
 }

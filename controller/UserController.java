@@ -34,7 +34,7 @@ public class UserController {
         service.deleteById(id);
     }
     @GetMapping("/{id}")
-    public Optional<UserResponse> findById(@PathVariable long id) {
+    public UserResponse findById(@PathVariable long id) {
         return service.findById(id);
     }
     @GetMapping
