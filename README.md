@@ -26,6 +26,8 @@
 
 ## Métodos
 
+| Método | EndPoints | Descrição |
+| :----- | :-------- | :-------- |
 | POST | /pedido | Cadastrar pedido |
 | DELETE | /pedido | Deletar todos os pedidos |
 | DELETE | /pedido/{id} | Deletar por ID |
